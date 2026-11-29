@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هوش و استعداد معلمی | Teacher Aptitude and Intelligence</title>
+    
+    <!-- فونت زیبا از گوگل -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- آیکون سایت -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --btn-color: #2ecc71;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+        }
+
+        /* --- نوار ناوبری (منو) --- */
+        nav {
+            background: var(--secondary-color);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #ecf0f1;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1em;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* --- بخش‌های سایت (Sections) --- */
+        section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        section.active-section {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- استایل هدر اصلی --- */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), #2980b9);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        /* --- کانتینر اصلی --- */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .reading-text {
+            background-color: #f9f9f9;
+            border-right: 5px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: justify;
+            color: #444;
+        }
+
+        /* --- استایل سوالات آزمون --- */
+        .question-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .question-title {
+            font-weight: bold;
+            font-size: 1.15em;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        .options {
+            list-style-type: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+        }
+
+        .options li {
+            padding: 10px 15px;
+            border-bottom: 1px dashed #eee;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+
+        .options li:hover {
+            background-color: #f0f4f8;
+        }
+
+        .show-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 1em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.1s;
+            display: inline-block;
+        }
+
+        .show-btn:hover { background-color: #357abd; transform: translateY(-2px); }
+        .show-btn:disabled { background-color: #bdc3c7; cursor: not-allowed; transform: none; }
+
+        .answer-box {
+            margin-top: 20px;
+            padding: 15px 20px;
+            background-color: #e8f8f5;
+            border-right: 5px solid var(--btn-color);
+            border-radius: 5px;
+            display: none;
+            min-height: 50px;
+        }
+
+        .answer-box.active { display: block; }
+
+        .typing-text {
+            display: inline;
+            font-weight: bold;
+            color: #16a085;
+            white-space: pre-wrap; 
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background-color: #16a085;
+            margin-right: 2px;
+            animation: blink 1s step-end infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* --- فوتر --- */
+        footer {
+            background: var(--secondary-color);
+            color: #bdc3c7;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+
+        footer strong { color: white; font-size: 1.1em; }
+        
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+        
+        @media (max-width: 600px) {
+            .card { padding: 20px; }
+            .hero h1 { font-size: 1.8em; }
+            nav { gap: 10px; }
+            nav a { font-size: 0.9em; padding: 5px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- نوار ناوبری (منو) -->
+    <nav>
+        <a href="#" onclick="showSection('home')" class="active" id="nav-home">صفحه اصلی</a>
+        <a href="#" onclick="showSection('teacher-test')" id="nav-teacher">هوش و استعداد معلمی</a>
+        <a href="#" onclick="showSection('about')" id="nav-about">درباره ما</a>
+        <a href="#" onclick="showSection('contact')" id="nav-contact">تماس با ما</a>
+    </nav>
+
+    <!-- بخش ۱: صفحه اصلی -->
+    <section id="home" class="active-section">
+        <div class="hero">
+            <h1>به آکادمی آموزشی خوش آمدید</h1>
+            <p>مرجع تخصصی آزمون‌های هوش، استعداد و توانمندی‌های ذهنی</p>
+            <p style="font-size: 1em; margin-top: 10px; opacity: 0.8;">Teacher Aptitude and Intelligence</p>
+        </div>
+        <div class="container">
+            <div class="card">
+                <h2 style="color: var(--secondary-color); margin-bottom: 15px;">چرا ما؟</h2>
+                <p>ما در این پلتفرم با استفاده از جدیدترین متدهای آموزشی و ابزارهای تعاملی، به شما کمک می‌کنیم تا مهارت‌های ذهنی و استعداد خود را محک بزنید. با استفاده از آزمون‌های ما، آمادگی خود را برای آزمون‌های معلمی و استخدامی افزایش دهید.</p>
+                <br>
+                <button class="show-btn" onclick="showSection('teacher-test')">شروع آزمون هوش و استعداد</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش ۲: هوش و استعداد معلمی -->
+    <section id="teacher-test">
+        <div class="hero" style="background: linear-gradient(135deg, var(--secondary-color), #1a252f); padding: 40px 20px;">
+            <h1>آزمون هوش و استعداد معلمی</h1>
+            <p>سنجش درک مطلب و استنباط از متن</p>
+        </div>
+        
+        <div class="container">
+            <div class="card">
+                <div class="reading-text">
+                    <h3>متن درک مطلب:</h3>
+                    هدف برنامه‌های آموزشی جدید، درگیر کردن، تشویق و فعال کردن کودکان است. روبات امروز، یکی از جدیدترین موارد استفاده از هوش مصنوعی در آموزش است. در دبستانی در فنلاند، از روبات آموزشی به نام «الیاس» برای آموزش زبان و از روباتی به نام «اوبات» برای آموزش ریاضی به کودکان استفاده می‌کنند. این روبات‌ها به نرم‌افزاری مجهزاند که می‌تواند میزان درک دانش آموزان را تشخیص دهد و نیاز آنها را درک کند؛ در نتیجه به شیوه‌ای رفتار می‌کنند که دانش آموزان را به یادگیری تشویق می‌کند و در عین حال آموزگار را از مشکلات مطلع می‌کنند. همچنین، روبات قصه‌گویی موسوم به «تیگا» هم‌اکنون در ۲۱ کلاس درس در ایالات متحده کار می‌کند. هدف اصلی از حضور این روبات در کلاس درس، تشویق کودکان به یادگیری سریع‌تر است. سایر انواع روبات‌های درمانی و آموزشی، مهارت‌های سخن گفتن است. این روبات می‌تواند به کودکان کمک کند به اعتمادبه‌نفس خود بیفزایند. این روبات‌ها هوش مصنوعی قدرتمندی دارد و می‌تواند براساس محتوای کلاس قصه‌هایی را تعریف کند؛ افزون بر این‌ها می‌تواند با کودکان ارتباط کلامی برقرار و آنان را بعد از جلسات درسی به گفتگو دعوت کند. از مزایای استفاده از روبات‌ها در آموزش این است که دانش‌آموزان بدون هراس از اشتباه کردن و مسخره شدن می‌توانند بارها و بارها نکات را تمرین کنند. این روبات‌های آموزگار از تکرار خسته نمی‌شوند. البته باید توجه داشت به‌رغم توانایی این روبات‌ها در تدریس، آنها قادر به برقراری نظم و ترتیب در کلاس‌های درسی با دانش‌آموزان شلوغ و پرحرف نیستند.
+                </div>
+
+                <!-- سوال 181 -->
+                <div class="question-card">
+                    <div class="question-title">۱۸۱- طبق پاراگراف اول، کدام مورد در خصوص روبات‌های آموزگار صحیح است؟</div>
+                    <ul class="options">
+                        <li>۱) با اهداف و کاربردهای متفاوتی، طراحی، تولید و به کار گرفته می‌شوند.</li>
+                        <li>۲) بدون حضور فعال معلم در کلاس درس، قابلیت‌های بسیار محدودی دارند.</li>
+                        <li>۳) جدیدترین کاربردی هستند که هوش مصنوعی در امر آموزش به خود دیده است.</li>
+                        <li>۴) نمونه‌های موجود در ایالات متحده، در مقایسه با نوع فنلاندی، از قابلیت‌هایی بیشتری برخوردارند.</li>
+                    </ul>
+                    <button class="show-btn" onclick="startTyping(1, 'پاسخ صحیح: گزینه ۱. در متن به نمونه‌های متفاوتی مانند الیاس (زبان)، اوبات (ریاضی) و تیگا (قصه‌گویی) اشاره شده که کاربردهای متفاوتی دارند.')">
+                        نمایش پاسخ تشریحی
+                    </button>
+                    <div class="answer-box" id="ans-1">
+                        <span class="typing-text" id="text-1"></span><span class="cursor" id="cursor-1" style="display:none;"></span>
+                    </div>
+                </div>
+
+                <!-- سوال 182 -->
+                <div class="question-card">
+                    <div class="question-title">۱۸۲- کدام مورد، به درستی از متن قابل استنباط است؟</div>
+                    <ul class="options">
+                        <li>۱) آموزش توسط معلم، در مقایسه با روبات آموزگار، اعتمادبه‌نفس بالاتری برای دانش‌آموزان به ارمغان می‌آورد.</li>
+                        <li>۲) با وجود قابلیت‌های گسترده، روبات‌های آموزگار هنوز نتوانسته‌اند به طور کامل جای معلمان را پر کنند.</li>
+                        <li>۳) علی‌رغم هزینه بالای طراحی و تولید روبات‌های آموزگار، عملکرد آنها ضعیف‌تر از حد انتظار بود.</li>
+                        <li>۴) امروزه دیگر، آموزش کودکان بدون استفاده از روبات‌های آموزگار، عملاً غیرممکن شده است.</li>
+                    </ul>
+                    <button class="show-btn" onclick="startTyping(2, 'پاسخ صحیح: گزینه ۲. در انتهای متن اشاره شده است که روبات‌ها با وجود توانایی تدریس، قادر به برقراری نظم در کلاس‌های شلوغ نیستند؛ پس هنوز جایگزین کامل معلم نشده‌اند.')">
+                        نمایش پاسخ تشریحی
+                    </button>
+                    <div class="answer-box" id="ans-2">
+                        <span class="typing-text" id="text-2"></span><span class="cursor" id="cursor-2" style="display:none;"></span>
+                    </div>
+                </div>
+
+                <!-- سوال 183 -->
+                <div class="question-card">
+                    <div class="question-title">۱۸۳- در متن حاضر، اطلاعات کافی برای پاسخ دادن به کدام پرسش(های) زیر وجود دارد؟</div>
+                    <p style="margin-bottom: 15px; color:#666; font-size:0.95em; background: #f4f4f4; padding: 10px; border-radius: 5px;">
+                        الف: چرا روبات‌های آموزگار نمی‌توانند نظم را در کلاس‌های شلوغ برقرار سازند؟<br>
+                        ب: برتری روبات‌های «الیاس» و «اوبات» نسبت به روبات «تیگا» در کدام ویژگی آنهاست؟<br>
+                        ج: یکی از ویژگی مشترک روبات «الیاس» و «اوبات» کدام مورد است؟
+                    </p>
+                    <ul class="options">
+                        <li>۱) «الف» و «ب»</li>
+                        <li>۲) «الف» و «ج»</li>
+                        <li>۳) فقط «ج»</li>
+                        <li>۴) فقط «ب»</li>
+                    </ul>
+                    <button class="show-btn" onclick="startTyping(3, 'پاسخ صحیح: گزینه ۳. درباره الف: متن دلیلی برای عدم توانایی برقراری نظم ذکر نکرده است. درباره ب: مقایسه برتری این روبات‌ها در متن نیامده است. درباره ج: متن اشاره می‌کند هر دو روبات الیاس و اوبات به نرم‌افزاری مجهز هستند که درک دانش‌آموز را تشخیص می‌دهد.')">
+                        نمایش پاسخ تشریحی
+                    </button>
+                    <div class="answer-box" id="ans-3">
+                        <span class="typing-text" id="text-3"></span><span class="cursor" id="cursor-3" style="display:none;"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش ۳: درباره ما -->
+    <section id="about">
+        <div class="hero" style="background: linear-gradient(135deg, #8e44ad, #9b59b6); padding: 40px 20px;">
+            <h1>درباره ما</h1>
+            <p>با تیم ما بیشتر آشنا شوید</p>
+        </div>
+        <div class="container">
+            <div class="card">
+                <h2 style="color: var(--secondary-color); margin-bottom: 15px;">داستان ما</h2>
+                <p>آکادمی آموزشی ما با هدف ارتقای سطح دانش و مهارت‌های شناختی دانشجویان و داوطلبان آزمون‌های استخدامی تأسیس شده است. ما بر این باوریم که با استفاده از تکنولوژی و روش‌های نوین آموزشی، می‌توان فرآیند یادگیری را برای همه جذاب‌تر و موثرتر کرد.</p>
+                <br>
+                <p><strong>تهیه و تنظیم محتوا:</strong> دلیر نادری</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش ۴: تماس با ما -->
+    <section id="contact">
+        <div class="hero" style="background: linear-gradient(135deg, #e67e22, #d35400); padding: 40px 20px;">
+            <h1>تماس با ما</h1>
+            <p>ما همیشه خوشحال می‌شویم نظرات شما را بشنویم</p>
+        </div>
+        <div class="container">
+            <div class="card">
+                <h2 style="color: var(--secondary-color); margin-bottom: 15px;">ارسال پیام</h2>
+                <form onsubmit="event.preventDefault(); alert('پیام شما با موفقیت ارسال شد!');">
+                    <label for="name">نام و نام خانوادگی:</label>
+                    <input type="text" id="name" placeholder="نام خود را وارد کنید" required>
+                    
+                    <label for="email">ایمیل:</label>
+                    <input type="email" id="email" placeholder="ایمیل خود را وارد کنید" required>
+                    
+                    <label for="message">پیام شما:</label>
+                    <textarea id="message" rows="5" placeholder="متن پیام خود را بنویسید..." required></textarea>
+                    
+                    <button type="submit" class="show-btn" style="width: 100%;">ارسال پیام</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- فوتر سایت -->
+    <footer>
+        <p>تمامی حقوق محفوظ است &copy; ۲۰۲۴ | آکادمی آموزشی</p>
+        <p>تهیه و تنظیم: <strong>دلیر نادری</strong></p>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('section').forEach(sec => {
+                sec.classList.remove('active-section');
+            });
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active-section');
+            const navId = 'nav-' + (sectionId === 'home' ? 'home' : sectionId);
+            const activeLink = document.getElementById(navId);
+            if(activeLink) activeLink.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        let audioCtx = null;
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playTypingSound() {
+            if (!audioCtx) return;
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            oscillator.type = 'triangle'; 
+            oscillator.frequency.setValueAtTime(600 + Math.random() * 200, audioCtx.currentTime);
+            gainNode.gain.setValueAtTime(0.03, audioCtx.currentTime); 
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            oscillator.start();
+            oscillator.stop(audioCtx.currentTime + 0.05);
+        }
+
+        function startTyping(id, fullText) {
+            initAudio();
+            const textElement = document.getElementById(`text-${id}`);
+            const cursorElement = document.getElementById(`cursor-${id}`);
+            const answerBox = document.getElementById(`ans-${id}`);
+            const button = answerBox.previousElementSibling;
+
+            if (textElement.textContent.length > 0) return;
+
+            button.disabled = true;
+            button.innerText = "در حال نمایش...";
+            answerBox.classList.add('active');
+            cursorElement.style.display = 'inline-block';
+
+            let i = 0;
+            const typingSpeed = 45; 
+            const chars = Array.from(fullText);
+
+            function type() {
+                if (i < chars.length) {
+                    textElement.textContent += chars[i];
+                    if (chars[i] !== ' ' && chars[i] !== '\n') playTypingSound();
+                    i++;
+                    const randomSpeed = typingSpeed + (Math.random() * 30 - 15); 
+                    setTimeout(type, randomSpeed);
+                } else {
+                    cursorElement.style.display = 'none';
+                    button.innerText = "پاسخ نمایش داده شد";
+                }
+            }
+            setTimeout(type, 100);
+        }
+    </script>
+</body>
+</html>
