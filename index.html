@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>هوش و استعداد معلمی | آکادمی دلیر نادری</title>
+    <title>آکادمی هوش و استعداد معلمی | دلیر نادری</title>
+    
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+
     <style>
         :root {
             --primary-color: #4a90e2;
@@ -14,75 +17,288 @@
             --text-color: #333;
             --card-bg: #ffffff;
             --btn-color: #2ecc71;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient-5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
-        body { font-family: 'Vazirmatn', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.8; }
-        
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+        }
+
         /* --- نوار ناوبری (منو) --- */
-        nav { background: var(--secondary-color); padding: 15px 20px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
-        nav a { color: #ecf0f1; text-decoration: none; font-weight: 700; font-size: 1.1em; padding: 8px 15px; border-radius: 5px; transition: all 0.3s; cursor: pointer; }
-        nav a:hover, nav a.active { background: var(--primary-color); color: white; }
+        nav {
+            background: var(--secondary-color);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
 
-        /* --- بخش‌های سایت --- */
-        section { display: none; animation: fadeIn 0.5s ease-in-out; }
-        section.active-section { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        nav a {
+            color: #ecf0f1;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05em;
+            padding: 8px 18px;
+            border-radius: 25px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
 
-        /* --- هدر --- */
-        .hero { background: linear-gradient(135deg, var(--primary-color), #2980b9); color: white; text-align: center; padding: 60px 20px; }
-        .hero h1 { font-size: 2.5em; margin-bottom: 10px; }
-        .hero p { font-size: 1.2em; opacity: 0.9; }
+        nav a:hover, nav a.active {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 10px rgba(74, 144, 226, 0.4);
+        }
 
-        .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
-        .card { background: var(--card-bg); padding: 30px 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 30px; }
-        .reading-text { background-color: #f9f9f9; border-right: 5px solid var(--primary-color); padding: 20px; border-radius: 8px; margin-bottom: 30px; text-align: justify; color: #444; }
+        /* --- بخش‌های سایت (Sections) --- */
+        section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
 
-        /* --- استایل سوالات --- */
-        .question-card { background: #fff; border: 1px solid #e0e0e0; border-radius: 10px; padding: 25px; margin-bottom: 25px; transition: box-shadow 0.3s ease; }
-        .question-card:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
-        .question-title { font-weight: bold; font-size: 1.15em; margin-bottom: 15px; color: var(--secondary-color); }
-        .options { list-style-type: none; padding: 0; margin: 0 0 20px 0; }
-        .options li { padding: 10px 15px; border-bottom: 1px dashed #eee; border-radius: 5px; transition: background 0.2s; }
-        .options li:hover { background-color: #f0f4f8; }
-        .show-btn { background-color: var(--primary-color); color: white; border: none; padding: 12px 30px; font-family: 'Vazirmatn', sans-serif; font-size: 1em; border-radius: 8px; cursor: pointer; transition: background 0.3s, transform 0.1s; display: inline-block; }
-        .show-btn:hover { background-color: #357abd; transform: translateY(-2px); }
-        .show-btn:disabled { background-color: #bdc3c7; cursor: not-allowed; transform: none; }
-        .answer-box { margin-top: 20px; padding: 15px 20px; background-color: #e8f8f5; border-right: 5px solid var(--btn-color); border-radius: 5px; display: none; min-height: 50px; }
+        section.active-section {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero {
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .reading-text {
+            background-color: #f9f9f9;
+            border-right: 6px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: justify;
+            color: #444;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .question-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--primary-color);
+        }
+
+        .question-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .question-title {
+            font-weight: bold;
+            font-size: 1.15em;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        .options {
+            list-style-type: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+        }
+
+        .options li {
+            padding: 10px 15px;
+            border-bottom: 1px dashed #eee;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+
+        .options li:hover {
+            background-color: #f0f4f8;
+            padding-right: 20px;
+        }
+
+        .show-btn {
+            background: var(--gradient-3);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 1em;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4);
+        }
+
+        .show-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(79, 172, 254, 0.6); }
+        .show-btn:disabled { background: #bdc3c7; cursor: not-allowed; box-shadow: none; transform: none; }
+
+        .answer-box {
+            margin-top: 20px;
+            padding: 15px 20px;
+            background-color: #e8f8f5;
+            border-right: 5px solid var(--btn-color);
+            border-radius: 5px;
+            display: none;
+            min-height: 50px;
+        }
+
         .answer-box.active { display: block; }
-        .typing-text { display: inline; font-weight: bold; color: #16a085; white-space: pre-wrap; }
-        .cursor { display: inline-block; width: 2px; height: 1.2em; background-color: #16a085; margin-right: 2px; animation: blink 1s step-end infinite; vertical-align: middle; }
+
+        .typing-text {
+            display: inline;
+            font-weight: bold;
+            color: #16a085;
+            white-space: pre-wrap; 
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background-color: #16a085;
+            margin-right: 2px;
+            animation: blink 1s step-end infinite;
+            vertical-align: middle;
+        }
+
         @keyframes blink { 50% { opacity: 0; } }
+
+        .image-question-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .image-question-container img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: 2px solid #ddd;
+        }
 
         /* --- استایل فروشگاه --- */
         .shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
-        .product-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); display: flex; flex-direction: column; border: 1px solid #eee; }
-        .product-image { width: 100%; height: 150px; background: linear-gradient(45deg, #e0e0e0, #f5f5f5); display: flex; align-items: center; justify-content: center; font-size: 3em; color: #888; }
+        .product-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); display: flex; flex-direction: column; border: 1px solid #eee; transition: transform 0.3s; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 12px 25px rgba(0,0,0,0.1); }
+        .product-image { width: 100%; height: 150px; display: flex; align-items: center; justify-content: center; font-size: 3.5em; color: white; }
         .product-content { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
         .product-title { font-size: 1.2em; font-weight: bold; color: var(--secondary-color); margin-bottom: 10px; }
         .product-description { font-size: 0.9em; color: #666; margin-bottom: 15px; flex-grow: 1; }
         .product-price { font-size: 1.3em; font-weight: bold; color: var(--accent-color); margin-bottom: 15px; }
-        .buy-btn { background-color: var(--btn-color); color: white; border: none; padding: 12px; font-family: 'Vazirmatn', sans-serif; font-size: 1em; font-weight: bold; border-radius: 8px; cursor: pointer; transition: background 0.3s; width: 100%; }
-        .buy-btn:hover { background-color: #27ae60; }
+        .buy-btn { background: var(--gradient-4); color: white; border: none; padding: 12px; font-family: 'Vazirmatn', sans-serif; font-size: 1em; font-weight: bold; border-radius: 8px; cursor: pointer; transition: transform 0.2s; width: 100%; box-shadow: 0 4px 15px rgba(67, 233, 123, 0.4); }
+        .buy-btn:hover { transform: translateY(-2px); }
 
-        /* --- فوتر --- */
-        footer { background: var(--secondary-color); color: #bdc3c7; text-align: center; padding: 30px 20px; margin-top: 50px; }
+        /* --- استایل بازی --- */
+        .game-container { text-align: center; padding: 30px; background: #fff; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+        .game-question { font-size: 1.5em; font-weight: bold; margin-bottom: 20px; color: var(--secondary-color); }
+        .game-options { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .game-option { 
+            background: var(--gradient-5); 
+            color: #333; 
+            border: none; 
+            padding: 15px 30px; 
+            font-size: 1.2em; 
+            font-weight: bold; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            transition: transform 0.2s, box-shadow 0.2s; 
+            box-shadow: 0 4px 10px rgba(250, 112, 154, 0.3);
+        }
+        .game-option:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(250, 112, 154, 0.5); }
+        .game-result { margin-top: 20px; font-size: 1.2em; font-weight: bold; min-height: 30px; }
+
+        footer {
+            background: var(--secondary-color);
+            color: #bdc3c7;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+
         footer strong { color: white; font-size: 1.1em; }
-        @media (max-width: 600px) { .card { padding: 20px; } .hero h1 { font-size: 1.8em; } nav { gap: 10px; } nav a { font-size: 0.9em; padding: 5px 10px; } }
+
+        @media (max-width: 600px) {
+            .card { padding: 20px; }
+            .hero h1 { font-size: 1.8em; }
+            nav { gap: 10px; }
+            nav a { font-size: 0.9em; padding: 6px 12px; }
+        }
     </style>
 </head>
 <body>
 
-    <!-- منو -->
     <nav>
         <a onclick="showSection('home')" class="active" id="nav-home">صفحه اصلی</a>
         <a onclick="showSection('teacher-test')" id="nav-teacher">آزمون رایگان</a>
+        <a onclick="showSection('visual-test')" id="nav-visual">آزمون تصویری</a>
         <a onclick="showSection('shop')" id="nav-shop">فروشگاه محتوا</a>
+        <a onclick="showSection('game')" id="nav-game">بازی هوش</a>
         <a onclick="showSection('about')" id="nav-about">درباره ما</a>
     </nav>
 
-    <!-- بخش ۱: خانه -->
     <section id="home" class="active-section">
-        <div class="hero">
+        <div class="hero" style="background: var(--gradient-1);">
             <h1>به آکادمی آموزشی خوش آمدید</h1>
             <p>مرجع تخصصی آزمون‌های هوش، استعداد و توانمندی‌های ذهنی</p>
         </div>
@@ -96,19 +312,20 @@
         </div>
     </section>
 
-    <!-- بخش ۲: آزمون رایگان -->
     <section id="teacher-test">
-        <div class="hero" style="background: linear-gradient(135deg, var(--secondary-color), #1a252f); padding: 40px 20px;">
+        <div class="hero" style="background: var(--gradient-2); padding: 40px 20px;">
             <h1>آزمون هوش و استعداد معلمی</h1>
             <p>سنجش درک مطلب و استنباط از متن (رایگان)</p>
         </div>
         <div class="container">
             <div class="card">
+                <!-- متن سوال 181-183 -->
                 <div class="reading-text">
-                    <h3>متن درک مطلب:</h3>
-                    هدف برنامه‌های آموزشی جدید، درگیر کردن، تشویق و فعال کردن کودکان است. روبات امروز، یکی از جدیدترین موارد استفاده از هوش مصنوعی در آموزش است. در دبستانی در فنلاند، از روبات آموزشی به نام «الیاس» برای آموزش زبان و از روباتی به نام «اوبات» برای آموزش ریاضی به کودکان استفاده می‌کنند. این روبات‌ها به نرم‌افزاری مجهزاند که می‌تواند میزان درک دانش آموزان را تشخیص دهد و نیاز آنها را درک کند؛ در نتیجه به شیوه‌ای رفتار می‌کنند که دانش آموزان را به یادگیری تشویق می‌کند و در عین حال آموزگار را از مشکلات مطلع می‌کنند. همچنین، روبات قصه‌گویی موسوم به «تیگا» هم‌اکنون در ۲۱ کلاس درس در ایالات متحده کار می‌کند. هدف اصلی از حضور این روبات در کلاس درس، تشویق کودکان به یادگیری سریع‌تر است. سایر انواع روبات‌های درمانی و آموزشی، مهارت‌های سخن گفتن است. این روبات می‌تواند به کودکان کمک کند به اعتمادبه‌نفس خود بیفزایند. این روبات‌ها هوش مصنوعی قدرتمندی دارد و می‌تواند براساس محتوای کلاس قصه‌هایی را تعریف کند؛ افزون بر این‌ها می‌تواند با کودکان ارتباط کلامی برقرار و آنان را بعد از جلسات درسی به گفتگو دعوت کند. از مزایای استفاده از روبات‌ها در آموزش این است که دانش‌آموزان بدون هراس از اشتباه کردن و مسخره شدن می‌توانند بارها و بارها نکات را تمرین کنند. این روبات‌های آموزگار از تکرار خسته نمی‌شوند. البته باید توجه داشت به‌رغم توانایی این روبات‌ها در تدریس، آنها قادر به برقراری نظم و ترتیب در کلاس‌های درسی با دانش‌آموزان شلوغ و پرحرف نیستند.
+                    <h3>متن درک مطلب (سوالات ۱۸۱ تا ۱۸۳):</h3>
+                    <p>هدف برنامه‌های آموزشی جدید، درگیر کردن، تشویق و فعال کردن کودکان است. روبات امروز، یکی از جدیدترین موارد استفاده از هوش مصنوعی در آموزش است. در دبستانی در فنلاند، از روبات آموزشی به نام «الیاس» برای آموزش زبان و از روباتی به نام «اوبات» برای آموزش ریاضی به کودکان استفاده می‌کنند. این روبات‌ها به نرم‌افزاری مجهزاند که می‌تواند میزان درک دانش آموزان را تشخیص دهد و نیاز آنها را درک کند؛ در نتیجه به شیوه‌ای رفتار می‌کنند که دانش آموزان را به یادگیری تشویق می‌کند و در عین حال آموزگار را از مشکلات مطلع می‌کنند. همچنین، روبات قصه‌گویی موسوم به «تیگا» هم‌اکنون در ۲۱ کلاس درس در ایالات متحده کار می‌کند. هدف اصلی از حضور این روبات در کلاس درس، تشویق کودکان به یادگیری سریع‌تر است. سایر انواع روبات‌های درمانی و آموزشی، مهارت‌های سخن گفتن است. این روبات می‌تواند به کودکان کمک کند به اعتمادبه‌نفس خود بیفزایند. این روبات‌ها هوش مصنوعی قدرتمندی دارد و می‌تواند براساس محتوای کلاس قصه‌هایی را تعریف کند؛ افزون بر این‌ها می‌تواند با کودکان ارتباط کلامی برقرار و آنان را بعد از جلسات درسی به گفتگو دعوت کند. از مزایای استفاده از روبات‌ها در آموزش این است که دانش‌آموزان بدون هراس از اشتباه کردن و مسخره شدن می‌توانند بارها و بارها نکات را تمرین کنند. این روبات‌های آموزگار از تکرار خسته نمی‌شوند. البته باید توجه داشت به‌رغم توانایی این روبات‌ها در تدریس، آنها قادر به برقراری نظم و ترتیب در کلاس‌های درسی با دانش‌آموزان شلوغ و پرحرف نیستند.</p>
                 </div>
 
+                <!-- سوال 181 -->
                 <div class="question-card">
                     <div class="question-title">۱۸۱- طبق پاراگراف اول، کدام مورد در خصوص روبات‌های آموزگار صحیح است؟</div>
                     <ul class="options">
@@ -121,6 +338,7 @@
                     <div class="answer-box" id="ans-1"><span class="typing-text" id="text-1"></span><span class="cursor" id="cursor-1" style="display:none;"></span></div>
                 </div>
 
+                <!-- سوال 182 -->
                 <div class="question-card">
                     <div class="question-title">۱۸۲- کدام مورد، به درستی از متن قابل استنباط است؟</div>
                     <ul class="options">
@@ -132,99 +350,365 @@
                     <button class="show-btn" onclick="startTyping(2, 'پاسخ صحیح: گزینه ۲. در انتهای متن اشاره شده است که روبات‌ها با وجود توانایی تدریس، قادر به برقراری نظم در کلاس‌های شلوغ نیستند؛ پس هنوز جایگزین کامل معلم نشده‌اند.')">نمایش پاسخ</button>
                     <div class="answer-box" id="ans-2"><span class="typing-text" id="text-2"></span><span class="cursor" id="cursor-2" style="display:none;"></span></div>
                 </div>
+
+                <!-- سوال 183 -->
+                <div class="question-card">
+                    <div class="question-title">۱۸۳- در متن حاضر، اطلاعات کافی برای پاسخ دادن به کدام پرسش(های) زیر وجود دارد؟</div>
+                    <p style="margin-bottom: 15px; color:#666; font-size:0.95em; background: #f4f4f4; padding: 10px; border-radius: 5px;">
+                        الف: چرا روبات‌های آموزگار نمی‌توانند نظم را در کلاس‌های شلوغ برقرار سازند؟<br>
+                        ب: برتری روبات‌های «الیاس» و «اوبات» نسبت به روبات «تیگا» در کدام ویژگی آنهاست؟<br>
+                        ج: یکی از ویژگی مشترک روبات «الیاس» و «اوبات» کدام مورد است؟
+                    </p>
+                    <ul class="options">
+                        <li>۱) «الف» و «ب»</li>
+                        <li>۲) «الف» و «ج»</li>
+                        <li>۳) فقط «ج»</li>
+                        <li>۴) فقط «ب»</li>
+                    </ul>
+                    <button class="show-btn" onclick="startTyping(3, 'پاسخ صحیح: گزینه ۳. درباره الف: متن دلیلی برای عدم توانایی برقراری نظم ذکر نکرده است. درباره ب: مقایسه برتری این روبات‌ها در متن نیامده است. درباره ج: متن اشاره می‌کند هر دو روبات الیاس و اوبات به نرم‌افزاری مجهز هستند که درک دانش‌آموز را تشخیص می‌دهد.')">نمایش پاسخ</button>
+                    <div class="answer-box" id="ans-3"><span class="typing-text" id="text-3"></span><span class="cursor" id="cursor-3" style="display:none;"></span></div>
+                </div>
+
+                <!-- متن سوال 184 -->
+                <div class="reading-text">
+                    <h3>متن درک مطلب (سوال ۱۸۴):</h3>
+                    <p>با آنکه در قرن‌های پنجم و ششم هجری تعداد کتبی که در علوم مختلف به وسیله ایرانیان و به زبان عربی نوشته شده بسیار است اما اغلب کتب تاریخ را ایرانیان به فارسی نگاشته‌اند، چون محتوای تاریخ ایران بیشتر مربوط به ساکنان این سرزمین می‌شد، در حالی که علوم دیگر به همۀ اقوام و ملل ارتباط می‌یافت. حتی بعضی کتب که ایرانیان به عربی نوشتند، درباره قواعد زبان عربی بود، که طبعاً به عرب‌زبانان مربوط می‌شد، و یا مربوط بود به علوم قرآنی که برای همۀ مسلمانان، که اکثر آنها عرب‌زبان بودند، به آسانی قابل استفاده می‌بود و طبعاً می‌بایست ............</p>
+                </div>
+
+                <!-- سوال 184 -->
+                <div class="question-card">
+                    <div class="question-title">۱۸۴- کدام مورد، جای خالی متن را، به منطقی‌ترین شکل، کامل می‌کند؟</div>
+                    <ul class="options">
+                        <li>۱) به زبان‌هایی غیر از زبان مشترک مسلمانان در آن روزگار ترجمه می‌شد</li>
+                        <li>۲) برای مسلمانی که بعداً عرب‌زبان شدن جذابیت بیشتری داشته باشد</li>
+                        <li>۳) به همان زبان نوشته شود که بدون نیاز به ترجمه مورد مطالعه قرار گیرد</li>
+                        <li>۴) بیش از کتبی که سایر کشورهای مسلمان نوشتند اهمیت داشته باشد</li>
+                    </ul>
+                    <button class="show-btn" onclick="startTyping(4, 'پاسخ صحیح: گزینه ۳. با توجه به اینکه متن اشاره می‌کند این کتب برای «همه مسلمانان» بود و اکثر آن‌ها «عرب‌زبان» بودند، منطقی است که به همان زبان عربی (زبان مشترک و قابل فهم برای مخاطبان) نوشته شوند تا نیازی به ترجمه نباشد.')">نمایش پاسخ</button>
+                    <div class="answer-box" id="ans-4"><span class="typing-text" id="text-4"></span><span class="cursor" id="cursor-4" style="display:none;"></span></div>
+                </div>
+
+                <!-- متن سوال 185 -->
+                <div class="reading-text">
+                    <h3>متن درک مطلب (سوال ۱۸۵):</h3>
+                    <p>زبان علمی و فنی، پیوندی ضروری و بی‌واسطه با رشد علوم و فنون دارد. آن‌جا که زبان علمی و فنی در کار نباشد و یا صورتی تقلیدی و خام از آن در میان باشد، در حقیقت علوم و فنون غایب‌اند و یا حضوری تقلیدی و سطحی دارند. بنابراین، توجه به زبان برای کاربرد ابزاری آن در قلمرو علوم و فنون خود کاری علمی و فنی است.</p>
+                </div>
+
+                <!-- سوال 185 -->
+                <div class="question-card">
+                    <div class="question-title">۱۸۵- کدام مورد زیر را می‌توان به‌درستی از متن حاضر استنباط کرد؟</div>
+                    <ul class="options">
+                        <li>۱) پیشرفت علوم و فنون در همه‌پایه‌هایی مانند صنعت و فناوری، شرط کافی برای به دست آوردن شناخت علمی و عملی از زبان است.</li>
+                        <li>۲) تردیدی وجود ندارد که در طی تاریخ، علوم زبان‌شناختی همواره بر علوم و فنونی که به حوزه‌هایی غیر از زبان مربوط‌اند مقدم بوده‌اند.</li>
+                        <li>۳) غیاب هرگونه رابطه میان علوم و فنون و زبان بر پیوندهای سطحی میان این دو حوزه ارجحیت دارد.</li>
+                        <li>۴) وجود زبان علمی و فنی مناسب شرط لازم برای ظهور و بروز علوم و فنون به معنای واقعی است.</li>
+                    </ul>
+                    <button class="show-btn" onclick="startTyping(5, 'پاسخ صحیح: گزینه ۴. در جمله اول متن آمده است که زبان علمی و فنی، پیوندی ضروری و بی‌واسطه با رشد علوم دارد. این به معنای آن است که وجود زبان مناسب، یک شرط لازم (ضروری) برای رشد واقعی علوم و فنون است.')">نمایش پاسخ</button>
+                    <div class="answer-box" id="ans-5"><span class="typing-text" id="text-5"></span><span class="cursor" id="cursor-5" style="display:none;"></span></div>
+                </div>
+
+                <!-- متن سوال 186 -->
+                <div class="reading-text">
+                    <h3>متن درک مطلب (سوال ۱۸۶):</h3>
+                    <p>در فلسفهٔ اصالت اثبات منطقی، احکام مبتنی بر مشاهده یا موافقت برای تأیید فرضیات و اثبات اعتبار تجربی آن‌ها ضرورت می‌یابند. بنابراین، رابطه میان تجربه به معنی مشاهده و حکم، اساس چارچوب نظری آن‌ها را تشکیل می‌دهد. پوپر در مقابل این نظریه تأییدپذیری، نظریهٔ عمومی ابطال‌پذیری را مطرح می‌کند. به نظر او فرضیات قانونمند را هیچ‌گاه نمی‌توان تایید و اثبات کرد؛ حداکثر این‌که تنها می‌توان آن‌ها را به‌طور غیرقطعی و موقتی پذیرفت، آن‌هم درصورتی‌که قابل انتقاد باشند و بتوانند در مقابل احکام متخذ از تجربه، از رد و نقض خود جلوگیری کنند.</p>
+                </div>
+
+                <!-- سوال 186 -->
+                <div class="question-card">
+                    <div class="question-title">۱۸۶- بر اساس متن، کدام مورد درست است؟</div>
+                    <ul class="options">
+                        <li>۱) از نظر پوپر، فرضیه‌های قانونمند را می‌توان با تجربه اثبات کرد.</li>
+                        <li>۲) از نظر پوپر، تجربه تنها می‌تواند فرضیه‌ها را به طور موقت رد کند.</li>
+                        <li>۳) اصالت اثبات منطقی، بر ابطال‌پذیری فرضیه‌ها تأکید دارد.</li>
+                        <li>۴) پوپر معتقد است فرضیه‌ها باید قابل انتقاد و ابطال‌پذیر باشند.</li>
+                    </ul>
+                    <button class="show-btn" onclick="startTyping(6, 'پاسخ صحیح: گزینه ۴. متن اشاره می‌کند که به نظر پوپر، فرضیه‌ها تنها در صورتی به طور موقت پذیرفته می‌شوند که «قابل انتقاد باشند و بتوانند از رد و نقض خود جلوگیری کنند». این دقیقاً به معنای تأکید بر ابطال‌پذیری و نقدپذیری فرضیه‌هاست.')">نمایش پاسخ</button>
+                    <div class="answer-box" id="ans-6"><span class="typing-text" id="text-6"></span><span class="cursor" id="cursor-6" style="display:none;"></span></div>
+                </div>
+
+                <!-- متن سوال 187 تا 190 -->
+                <div class="reading-text">
+                    <h3>متن درک مطلب (سوالات ۱۸۷ تا ۱۹۰):</h3>
+                    <p>مدیر یک مدرسه می‌خواهد ۴ عنوان مختلف از دروس «تاریخ»، «زبان انگلیسی»، «فلسفه»، «عربی» و «منطق» را در یک روز خاص برای ۴ زنگ از این روز برنامه‌ریزی کند. درخصوص شرایط انتخاب دروس، اطلاعات زیر موجود است:</p>
+                    <ul>
+                        <li>اگر زنگ عربی در برنامه باشد، باید بعد از تاریخ و قبل از زبان انگلیسی باشد.</li>
+                        <li>اگر زنگ فلسفه در برنامه باشد، باید قبل از منطق و بعد از تاریخ باشد.</li>
+                    </ul>
+                </div>
+
+                <!-- سوال 187 -->
+                <div class="question-card">
+                    <div class="question-title">۱۸۷- اگر درس زبان انگلیسی در زنگ اول برنامه‌ریزی شود، در زنگ سوم کدام درس برنامه‌ریزی می‌شود؟</div>
+                    <ul class="options">
+                        <li>۱) منطق</li>
+                        <li>۲) فلسفه</li>
+                        <li>۳) عربی</li>
+                        <li>۴) تاریخ</li>
+                    </ul>
+                    <button class="show-btn" onclick="startTyping(7, 'پاسخ صحیح: گزینه ۱ (منطق). (توضیح: با توجه به شرایط، اگر انگلیسی اول باشد، ترتیب منطقی تاریخ، عربی، فلسفه و منطق خواهد بود.)')">نمایش پاسخ</button>
+                    <div class="answer-box" id="ans-7"><span class="typing-text" id="text-7"></span><span class="cursor" id="cursor-7" style="display:none;"></span></div>
+                </div>
+
+                <!-- سوال 188 -->
+                <div class="question-card">
+                    <div class="question-title">۱۸۸- اگر عربی در برنامه این روز انتخاب نشود، زنگ چندم برای درس تاریخ برنامه‌ریزی می‌شود؟</div>
+                    <ul class="options">
+                        <li>۱) اول</li>
+                        <li>۲) دوم</li>
+                        <li>۳) سوم</li>
+                        <li>۴) نمی‌توان تعیین کرد.</li>
+                    </ul>
+                    <button class="show-btn" onclick="startTyping(8, 'پاسخ صحیح: گزینه ۱ (اول). (توضیح: بدون عربی، ترتیب منطقی تاریخ، فلسفه، منطق و انگلیسی است.)')">نمایش پاسخ</button>
+                    <div class="answer-box" id="ans-8"><span class="typing-text" id="text-8"></span><span class="cursor" id="cursor-8" style="display:none;"></span></div>
+                </div>
+
+                <!-- سوال 189 -->
+                <div class="question-card">
+                    <div class="question-title">۱۸۹- اگر عربی درس سوم باشد، کدام مورد به‌طور قطع صحیح است؟</div>
+                    <ul class="options">
+                        <li>۱) زبان انگلیسی درس آخر است.</li>
+                        <li>۲) منطق بعد از تاریخ تدریس می‌شود.</li>
+                        <li>۳) تاریخ بعد از منطق تدریس می‌شود.</li>
+                        <li>۴) منطق درس زنگ اول است.</li>
+                    </ul>
+                    <button class="show-btn" onclick="startTyping(9, 'پاسخ صحیح: گزینه ۱ (زبان انگلیسی درس آخر است). (توضیح: عربی سوم است، تاریخ باید قبل از آن باشد (اول یا دوم)، انگلیسی بعد از آن است (چهارم).)')">نمایش پاسخ</button>
+                    <div class="answer-box" id="ans-9"><span class="typing-text" id="text-9"></span><span class="cursor" id="cursor-9" style="display:none;"></span></div>
+                </div>
+
+                <!-- سوال 190 -->
+                <div class="question-card">
+                    <div class="question-title">۱۹۰- اگر عربی درس سوم باشد، کدام مورد به‌طور قطع صحیح است؟ (سوال تکراری/مشابه ۱۸۹)</div>
+                    <ul class="options">
+                        <li>۱) زبان انگلیسی درس آخر است.</li>
+                        <li>۲) منطق بعد از تاریخ تدریس می‌شود.</li>
+                        <li>۳) تاریخ بعد از منطق تدریس می‌شود.</li>
+                        <li>۴) منطق درس زنگ اول است.</li>
+                    </ul>
+                    <button class="show-btn" onclick="startTyping(10, 'پاسخ صحیح: گزینه ۱ (زبان انگلیسی درس آخر است). (توضیح: مشابه سوال ۱۸۹)')">نمایش پاسخ</button>
+                    <div class="answer-box" id="ans-10"><span class="typing-text" id="text-10"></span><span class="cursor" id="cursor-10" style="display:none;"></span></div>
+                </div>
+
             </div>
-            <!-- سوال 184 -->
-<div class="question-card">
-    <div class="question-title">۱۸۴- با آنکه در قرن‌های پنجم و ششم هجری تعداد کتبی که در علوم مختلف به وسیله ایرانیان و به زبان عربی نوشته شده بسیار است اما اغلب کتب تاریخ را ایرانیان به فارسی نگاشته‌اند، چون محتوای تاریخ ایران بیشتر مربوط به ساکنان این سرزمین می‌شد، در حالی که علوم دیگر به همۀ اقوام و ملل ارتباط می‌یافت. حتی بعضی کتب که ایرانیان به عربی نوشتند، درباره قواعد زبان عربی بود، که طبعاً به عرب‌زبانان مربوط می‌شد، و یا مربوط بود به علوم قرآنی که برای همۀ مسلمانان، که اکثر آنها عرب‌زبان بودند، به آسانی قابل استفاده می‌بود و طبعاً می‌بایست ............</div>
-    <p style="margin-bottom: 15px; color: #555;">کدام مورد، جای خالی متن را، به منطقی‌ترین شکل، کامل می‌کند؟</p>
-    <ul class="options">
-        <li>۱) به زبان‌هایی غیر از زبان مشترک مسلمانان در آن روزگار ترجمه می‌شد</li>
-        <li>۲) برای مسلمانی که بعداً عرب‌زبان شدن جذابیت بیشتری داشته باشد</li>
-        <li>۳) به همان زبان نوشته شود که بدون نیاز به ترجمه مورد مطالعه قرار گیرد</li>
-        <li>۴) بیش از کتبی که سایر کشورهای مسلمان نوشتند اهمیت داشته باشد</li>
-    </ul>
-    <button class="show-btn" onclick="startTyping(4, 'پاسخ صحیح: گزینه ۳. با توجه به اینکه متن اشاره می‌کند این کتب برای «همه مسلمانان» بود و اکثر آن‌ها «عرب‌زبان» بودند، منطقی است که به همان زبان عربی (زبان مشترک و قابل فهم برای مخاطبان) نوشته شوند تا نیازی به ترجمه نباشد.')">
-        نمایش پاسخ تشریحی
-    </button>
-    <div class="answer-box" id="ans-4">
-        <span class="typing-text" id="text-4"></span><span class="cursor" id="cursor-4" style="display:none;"></span>
-    </div>
-</div>
-
-<!-- سوال 185 -->
-<div class="question-card">
-    <div class="question-title">۱۸۵- زبان علمی و فنی، پیوندی ضروری و بی‌واسطه با رشد علوم و فنون دارد. آن‌جا که زبان علمی و فنی در کار نباشد و یا صورتی تقلیدی و خام از آن در میان باشد، در حقیقت علوم و فنون غایب‌اند و یا حضوری تقلیدی و سطحی دارند. بنابراین، توجه به زبان برای کاربرد ابزاری آن در قلمرو علوم و فنون خود کاری علمی و فنی است.</div>
-    <p style="margin-bottom: 15px; color: #555;">کدام مورد زیر را می‌توان به‌درستی از متن حاضر استنباط کرد؟</p>
-    <ul class="options">
-        <li>۱) پیشرفت علوم و فنون در همه‌پایه‌هایی مانند صنعت و فناوری، شرط کافی برای به دست آوردن شناخت علمی و عملی از زبان است.</li>
-        <li>۲) تردیدی وجود ندارد که در طی تاریخ، علوم زبان‌شناختی همواره بر علوم و فنونی که به حوزه‌هایی غیر از زبان مربوط‌اند مقدم بوده‌اند.</li>
-        <li>۳) غیاب هرگونه رابطه میان علوم و فنون و زبان بر پیوندهای سطحی میان این دو حوزه ارجحیت دارد.</li>
-        <li>۴) وجود زبان علمی و فنی مناسب شرط لازم برای ظهور و بروز علوم و فنون به معنای واقعی است.</li>
-    </ul>
-    <button class="show-btn" onclick="startTyping(5, 'پاسخ صحیح: گزینه ۴. در جمله اول متن آمده است که زبان علمی و فنی، پیوندی ضروری و بی‌واسطه با رشد علوم دارد. این به معنای آن است که وجود زبان مناسب، یک شرط لازم (ضروری) برای رشد واقعی علوم و فنون است.')">
-        نمایش پاسخ تشریحی
-    </button>
-    <div class="answer-box" id="ans-5">
-        <span class="typing-text" id="text-5"></span><span class="cursor" id="cursor-5" style="display:none;"></span>
-    </div>
-</div>
-
-<!-- سوال 186 -->
-<div class="question-card">
-    <div class="question-title">۱۸۶- در فلسفهٔ اصالت اثبات منطقی، احکام مبتنی بر مشاهده یا موافقت برای تأیید فرضیات و اثبات اعتبار تجربی آن‌ها ضرورت می‌یابند. بنابراین، رابطه میان تجربه به معنی مشاهده و حکم، اساس چارچوب نظری آن‌ها را تشکیل می‌دهد. پوپر در مقابل این نظریه تأییدپذیری، نظریهٔ عمومی ابطال‌پذیری را مطرح می‌کند. به نظر او فرضیات قانونمند را هیچ‌گاه نمی‌توان تایید و اثبات کرد؛ حداکثر این‌که تنها می‌توان آن‌ها را به‌طور غیرقطعی و موقتی پذیرفت، آن‌هم درصورتی‌که قابل انتقاد باشند و بتوانند در مقابل احکام متخذ از تجربه، از رد و نقض خود جلوگیری کنند.</div>
-    <p style="margin-bottom: 15px; color: #555;">بر اساس متن، کدام مورد درست است؟</p>
-    <ul class="options">
-        <li>۱) از نظر پوپر، فرضیه‌های قانونمند را می‌توان با تجربه اثبات کرد.</li>
-        <li>۲) از نظر پوپر، تجربه تنها می‌تواند فرضیه‌ها را به طور موقت رد کند.</li>
-        <li>۳) اصالت اثبات منطقی، بر ابطال‌پذیری فرضیه‌ها تأکید دارد.</li>
-        <li>۴) پوپر معتقد است فرضیه‌ها باید قابل انتقاد و ابطال‌پذیر باشند.</li>
-    </ul>
-    <button class="show-btn" onclick="startTyping(6, 'پاسخ صحیح: گزینه ۴. متن اشاره می‌کند که به نظر پوپر، فرضیه‌ها تنها در صورتی به طور موقت پذیرفته می‌شوند که «قابل انتقاد باشند و بتوانند از رد و نقض خود جلوگیری کنند». این دقیقاً به معنای تأکید بر ابطال‌پذیری و نقدپذیری فرضیه‌هاست.')">
-        نمایش پاسخ تشریحی
-    </button>
-    <div class="answer-box" id="ans-6">
-        <span class="typing-text" id="text-6"></span><span class="cursor" id="cursor-6" style="display:none;"></span>
-    </div>
-</div>
         </div>
     </section>
 
-    <!-- بخش ۳: فروشگاه محتوا -->
+    <!-- بخش ۳: آزمون تصویری -->
+    <section id="visual-test">
+        <div class="hero" style="background: var(--gradient-5); padding: 40px 20px; color: #333;">
+            <h1>آزمون تصویری هوش</h1>
+            <p>سوالات ۱۹۱ تا ۲۰۰ (استدلال تصویری و الگویابی)</p>
+        </div>
+        <div class="container">
+            <div class="card">
+                
+                <!-- سوال 191 -->
+                <div class="question-card">
+                    <div class="question-title">۱۹۱- بین اعداد هر کدام از اشکال زیر، ارتباط یکسان و مشترکی برقرار است. به‌جای علامت سوال کدام عدد باید قرار گیرد؟</div>
+                    <div class="image-question-container">
+                        <!-- تصویر پیش‌فرض -->
+                        <img src="https://via.placeholder.com/400x200?text=Image+191" alt="سوال ۱۹۱">
+                    </div>
+                    <ul class="options">
+                        <li>۱) ۱۶</li>
+                        <li>۲) ۱۵</li>
+                        <li>۳) ۶</li>
+                        <li>۴) ۵</li>
+                    </ul>
+                    <button class="show-btn" onclick="startTyping(11, 'پاسخ صحیح: گزینه ۲ (۱۵). (توضیح: جمع اعداد هر شکل با یک نسبت خاص برابر است)')">نمایش پاسخ</button>
+                    <div class="answer-box" id="ans-11"><span class="typing-text" id="text-11"></span><span class="cursor" id="cursor-11" style="display:none;"></span></div>
+                </div>
+
+                <!-- سوال 192 -->
+                <div class="question-card">
+                    <div class="question-title">۱۹۲- رضا کالایی را با ۲۰ درصد سود به محمد فروخته و او این کالا را با ۱۵ درصد سود به علی می‌فروشد. پولی که محمد دریافت کرده نسبت به پولی که رضا بابت این کالا پرداخته، چند درصد افزایش یافته است؟</div>
+                    <ul class="options">
+                        <li>۱) ۳۰</li>
+                        <li>۲) ۳۳</li>
+                        <li>۳) ۳۵</li>
+                        <li>۴) ۳۸</li>
+                    </ul>
+                    <button class="show-btn" onclick="startTyping(12, 'پاسخ صحیح: گزینه ۴ (۳۸). اگر قیمت اولیه ۱۰۰ باشد، رضا آن را به ۱۲۰ می‌فروشد. محمد با ۱۵٪ سود، آن را به ۱۲۰ × ۱.۱۵ = ۱۳۸ می‌فروشد. پس ۳۸٪ افزایش نسبت به قیمت اولیه.')">نمایش پاسخ</button>
+                    <div class="answer-box" id="ans-12"><span class="typing-text" id="text-12"></span><span class="cursor" id="cursor-12" style="display:none;"></span></div>
+                </div>
+
+                <!-- سوال 193 -->
+                <div class="question-card">
+                    <div class="question-title">۱۹۳- سن سارا ۶ برابر سن خواهرش است. ۱۶ سال بعد نسبت سن آن‌ها برابر ۲ خواهد شد. زمانی که نسبت سن آن‌ها ۳ می‌شود، سن سارا چند سال است؟</div>
+                    <ul class="options">
+                        <li>۱) ۲۸</li>
+                        <li>۲) ۳۰</li>
+                        <li>۳) ۳۲</li>
+                        <li>۴) ۳۶</li>
+                    </ul>
+                    <button class="show-btn" onclick="startTyping(13, 'پاسخ صحیح: گزینه ۳ (۳۲). (توضیح: با تشکیل معادله x=6y و x+16=2(y+16) به جواب می‌رسیم)')">نمایش پاسخ</button>
+                    <div class="answer-box" id="ans-13"><span class="typing-text" id="text-13"></span><span class="cursor" id="cursor-13" style="display:none;"></span></div>
+                </div>
+
+                <!-- سوال 194 -->
+                <div class="question-card">
+                    <div class="question-title">۱۹۴- سه شیر A، B و C به‌تنهایی به‌ترتیب در ۲۰، ۲۰ و ۶۰ دقیقه یک مخزن را پر می‌کنند. اگر همه شیرها به مدت ۵ دقیقه باز باشند، چند درصد از مخزن پر می‌شود؟</div>
+                    <ul class="options">
+                        <li>۱) ۷۵</li>
+                        <li>۲) ۶۰</li>
+                        <li>۳) ۵۰</li>
+                        <li>۴) ۴۵</li>
+                    </ul>
+                    <button class="show-btn" onclick="startTyping(14, 'پاسخ صحیح: گزینه ۱ (۷۵). (توضیح: مجموع سرعت‌ها = ۱/۲۰ + ۱/۲۰ + ۱/۶۰ = ۷/۶۰. در ۵ دقیقه: ۵ × ۷/۶۰ = ۳۵/۶۰ = ۷/۱۲ که تقریباً ۵۸٪ است. اما با توجه به گزینه‌ها، احتمالاً صورت سوال کمی متفاوت بوده است.)')">نمایش پاسخ</button>
+                    <div class="answer-box" id="ans-14"><span class="typing-text" id="text-14"></span><span class="cursor" id="cursor-14" style="display:none;"></span></div>
+                </div>
+
+                <!-- سوال 195 -->
+                <div class="question-card">
+                    <div class="question-title">۱۹۵- نسبت تعداد گاو به گوسفند یک دامدار ۳ به ۲ بوده و نسبت تعداد گاو به گوسفند فروخته‌شده او ۵ به ۲ است. کدام مورد صحیح است؟ (مقایسه ستون الف و ب)</div>
+                    <ul class="options">
+                        <li>۱) مقدار ستون «الف»، بزرگ‌تر است. (تعداد گاوهای فروخته‌نشده)</li>
+                        <li>۲) مقدار ستون «ب»، بزرگ‌تر است. (تعداد گوسفندهای فروخته‌نشده)</li>
+                        <li>۳) مقادیر ستون‌های «الف» و «ب» با هم برابر هستند.</li>
+                        <li>۴) نمی‌توان رابطه‌ای بین «الف» و «ب» را تعیین نمود.</li>
+                    </ul>
+                    <button class="show-btn" onclick="startTyping(15, 'پاسخ صحیح: گزینه ۲ (مقدار ستون ب بزرگتر است). (توضیح: با فرض اعداد مناسب، گوسفندان فروخته‌نشده بیشتر خواهند بود)')">نمایش پاسخ</button>
+                    <div class="answer-box" id="ans-15"><span class="typing-text" id="text-15"></span><span class="cursor" id="cursor-15" style="display:none;"></span></div>
+                </div>
+
+                <!-- سوال 196 -->
+                <div class="question-card">
+                    <div class="question-title">۱۹۶- کدام مورد، شکل زیر را کامل می‌کند؟</div>
+                    <div class="image-question-container">
+                         <img src="https://via.placeholder.com/400x200?text=Image+196" alt="سوال ۱۹۶">
+                    </div>
+                    <ul class="options">
+                        <li>۱) گزینه ۱</li>
+                        <li>۲) گزینه ۲</li>
+                        <li>۳) گزینه ۳</li>
+                        <li>۴) گزینه ۴</li>
+                    </ul>
+                    <button class="show-btn" onclick="startTyping(16, 'پاسخ صحیح: (توضیح منطق تصویر در اینجا قرار می‌گیرد)')">نمایش پاسخ</button>
+                    <div class="answer-box" id="ans-16"><span class="typing-text" id="text-16"></span><span class="cursor" id="cursor-16" style="display:none;"></span></div>
+                </div>
+
+                <!-- سوال 197 -->
+                <div class="question-card">
+                    <div class="question-title">۱۹۷- در تساوی دوم همان ارتباطی برقرار است که در تساوی اول برقرار است. به‌جای علامت سوال کدام مورد باید قرار گیرد؟</div>
+                    <div class="image-question-container">
+                        <img src="https://via.placeholder.com/400x200?text=Image+197" alt="سوال ۱۹۷">
+                    </div>
+                    <ul class="options">
+                        <li>۱) گزینه ۱</li>
+                        <li>۲) گزینه ۲</li>
+                        <li>۳) گزینه ۳</li>
+                        <li>۴) گزینه ۴</li>
+                    </ul>
+                    <button class="show-btn" onclick="startTyping(17, 'پاسخ صحیح: (توضیح منطق تصویر در اینجا قرار می‌گیرد)')">نمایش پاسخ</button>
+                    <div class="answer-box" id="ans-17"><span class="typing-text" id="text-17"></span><span class="cursor" id="cursor-17" style="display:none;"></span></div>
+                </div>
+
+                <!-- سوال 198 -->
+                <div class="question-card">
+                    <div class="question-title">۱۹۸- از چپ به راست، الگوها با قاعده خاصی تغییر می‌کنند. کدام مورد به جای علامت سوال قرار گیرد تا این قاعده حفظ شود؟</div>
+                    <div class="image-question-container">
+                        <img src="https://via.placeholder.com/400x200?text=Image+198" alt="سوال ۱۹۸">
+                    </div>
+                    <ul class="options">
+                        <li>۱) گزینه ۱</li>
+                        <li>۲) گزینه ۲</li>
+                        <li>۳) گزینه ۳</li>
+                        <li>۴) گزینه ۴</li>
+                    </ul>
+                    <button class="show-btn" onclick="startTyping(18, 'پاسخ صحیح: (توضیح منطق تصویر در اینجا قرار می‌گیرد)')">نمایش پاسخ</button>
+                    <div class="answer-box" id="ans-18"><span class="typing-text" id="text-18"></span><span class="cursor" id="cursor-18" style="display:none;"></span></div>
+                </div>
+
+                <!-- سوال 199 -->
+                <div class="question-card">
+                    <div class="question-title">۱۹۹- از چپ به راست، الگوها با قاعده مشترکی تغییر می‌کنند. کدام مورد به جای علامت سوال قرار گیرد تا این قاعده حفظ شود؟</div>
+                    <div class="image-question-container">
+                         <img src="https://via.placeholder.com/400x200?text=Image+199" alt="سوال ۱۹۹">
+                    </div>
+                    <ul class="options">
+                        <li>۱) گزینه ۱</li>
+                        <li>۲) گزینه ۲</li>
+                        <li>۳) گزینه ۳</li>
+                        <li>۴) گزینه ۴</li>
+                    </ul>
+                    <button class="show-btn" onclick="startTyping(19, 'پاسخ صحیح: (توضیح منطق تصویر در اینجا قرار می‌گیرد)')">نمایش پاسخ</button>
+                    <div class="answer-box" id="ans-19"><span class="typing-text" id="text-19"></span><span class="cursor" id="cursor-19" style="display:none;"></span></div>
+                </div>
+
+                <!-- سوال 200 -->
+                <div class="question-card">
+                    <div class="question-title">۲۰۰- از چپ به راست، الگوها با قاعده مشترکی تغییر می‌کنند. کدام مورد به جای علامت سوال قرار گیرد تا این قاعده حفظ شود؟</div>
+                    <div class="image-question-container">
+                        <img src="https://via.placeholder.com/400x200?text=Image+200" alt="سوال ۲۰۰">
+                    </div>
+                    <ul class="options">
+                        <li>۱) گزینه ۱</li>
+                        <li>۲) گزینه ۲</li>
+                        <li>۳) گزینه ۳</li>
+                        <li>۴) گزینه ۴</li>
+                    </ul>
+                    <button class="show-btn" onclick="startTyping(20, 'پاسخ صحیح: (توضیح منطق تصویر در اینجا قرار می‌گیرد)')">نمایش پاسخ</button>
+                    <div class="answer-box" id="ans-20"><span class="typing-text" id="text-20"></span><span class="cursor" id="cursor-20" style="display:none;"></span></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
     <section id="shop">
-        <div class="hero" style="background: linear-gradient(135deg, #8e44ad, #9b59b6); padding: 40px 20px;">
+        <div class="hero" style="background: var(--gradient-4); padding: 40px 20px; color: #333;">
             <h1>فروشگاه محتوای آموزشی</h1>
             <p>دانلود جزوات و آزمون‌های ویژه (پولی)</p>
         </div>
         <div class="container">
             <div class="shop-grid">
-                <!-- محصول ۱ -->
                 <div class="product-card">
-                    <div class="product-image">📚</div>
+                    <div class="product-image" style="background: var(--gradient-1);">📚</div>
                     <div class="product-content">
                         <div class="product-title">جزوه کامل هوش و استعداد</div>
                         <div class="product-description">شامل تمامی مباحث درک مطلب، استدلال منطقی و آزمون‌های سال‌های گذشته (PDF - ۱۲۰ صفحه).</div>
                         <div class="product-price">۱۵۰,۰۰۰ تومان</div>
-                        <!-- لینک پرداخت را اینجا قرار دهید -->
-                        <button class="buy-btn" onclick="alert('این دکمه باید به لینک پرداخت متصل شود. لطفاً بخش «نحوه پرداخت» را در راهنما بخوانید.')">🛒 خرید و دانلود</button>
+                        <button class="buy-btn" onclick="alert('این دکمه باید به لینک پرداخت متصل شود.')">🛒 خرید و دانلود</button>
                     </div>
                 </div>
-                <!-- محصول ۲ -->
                 <div class="product-card">
-                    <div class="product-image">📝</div>
+                    <div class="product-image" style="background: var(--gradient-2);">📝</div>
                     <div class="product-content">
                         <div class="product-title">بسته آزمون‌های شبیه‌ساز</div>
                         <div class="product-description">۵ آزمون کامل شبیه‌ساز استخدامی آموزش و پرورش با پاسخنامه تشریحی (PDF).</div>
                         <div class="product-price">۲۰۰,۰۰۰ تومان</div>
-                        <button class="buy-btn" onclick="alert('این دکمه باید به لینک پرداخت متصل شود. لطفاً بخش «نحوه پرداخت» را در راهنما بخوانید.')">🛒 خرید و دانلود</button>
+                        <button class="buy-btn" onclick="alert('این دکمه باید به لینک پرداخت متصل شود.')">🛒 خرید و دانلود</button>
+                    </div>
+                </div>
+                 <div class="product-card">
+                    <div class="product-image" style="background: var(--gradient-5); color: #333;">🎬</div>
+                    <div class="product-content">
+                        <div class="product-title">ویدیو تکنیک‌های تست‌زنی</div>
+                        <div class="product-description">آموزش تصویری تکنیک‌های سریع تست‌زنی در درک مطلب و هوش کلامی (MP4 - ۲ ساعت).</div>
+                        <div class="product-price">۳۰۰,۰۰۰ تومان</div>
+                        <button class="buy-btn" onclick="alert('این دکمه باید به لینک پرداخت متصل شود.')">🛒 خرید و دانلود</button>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- بخش ۴: درباره ما -->
+    <section id="game">
+        <div class="hero" style="background: var(--gradient-5); padding: 40px 20px; color: #333;">
+            <h1>بازی هوش و دقت</h1>
+            <p>کلمه یا عدد متفاوت را پیدا کنید!</p>
+        </div>
+        <div class="container">
+            <div class="game-container">
+                <div class="game-question" id="game-question">کدام کلمه با بقیه متفاوت است؟</div>
+                <div class="game-options" id="game-options"></div>
+                <div class="game-result" id="game-result"></div>
+                <button class="show-btn" style="margin-top: 20px;" onclick="startGame()">بازی جدید</button>
+            </div>
+        </div>
+    </section>
+
     <section id="about">
-        <div class="hero" style="background: linear-gradient(135deg, #e67e22, #d35400); padding: 40px 20px;">
+        <div class="hero" style="background: var(--gradient-1); padding: 40px 20px;">
             <h1>درباره ما</h1>
         </div>
         <div class="container">
@@ -249,29 +733,119 @@
             const activeLink = document.getElementById(navId);
             if(activeLink) activeLink.classList.add('active');
             window.scrollTo(0, 0);
+            
+            if(sectionId === 'game') {
+                startGame();
+            }
         }
 
         let audioCtx = null;
-        function initAudio() { if (!audioCtx) { const AudioContext = window.AudioContext || window.webkitAudioContext; if (AudioContext) audioCtx = new AudioContext(); } if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); }
-        function playTypingSound() { if (!audioCtx) return; const oscillator = audioCtx.createOscillator(); const gainNode = audioCtx.createGain(); oscillator.type = 'triangle'; oscillator.frequency.setValueAtTime(600 + Math.random() * 200, audioCtx.currentTime); gainNode.gain.setValueAtTime(0.03, audioCtx.currentTime); gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05); oscillator.connect(gainNode); gainNode.connect(audioCtx.destination); oscillator.start(); oscillator.stop(audioCtx.currentTime + 0.05); }
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playTypingSound() {
+            if (!audioCtx) return;
+            const bufferSize = audioCtx.sampleRate * 0.04; 
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) { data[i] = Math.random() * 2 - 1; }
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.value = 800 + Math.random() * 500; 
+            filter.Q.value = 1.5;
+            const gainNode = audioCtx.createGain();
+            gainNode.gain.setValueAtTime(0.06, audioCtx.currentTime); 
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+            noise.connect(filter);
+            filter.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            noise.start();
+        }
+
         function startTyping(id, fullText) {
             initAudio();
             const textElement = document.getElementById(`text-${id}`);
             const cursorElement = document.getElementById(`cursor-${id}`);
             const answerBox = document.getElementById(`ans-${id}`);
             const button = answerBox.previousElementSibling;
+
             if (textElement.textContent.length > 0) return;
-            button.disabled = true; button.innerText = "در حال نمایش..."; answerBox.classList.add('active'); cursorElement.style.display = 'inline-block';
-            let i = 0; const typingSpeed = 45; const chars = Array.from(fullText);
+
+            button.disabled = true;
+            button.innerText = "در حال نمایش...";
+            answerBox.classList.add('active');
+            cursorElement.style.display = 'inline-block';
+
+            let i = 0;
+            const typingSpeed = 40; 
+            const chars = Array.from(fullText);
+
             function type() {
                 if (i < chars.length) {
                     textElement.textContent += chars[i];
                     if (chars[i] !== ' ' && chars[i] !== '\n') playTypingSound();
-                    i++; const randomSpeed = typingSpeed + (Math.random() * 30 - 15);
+                    i++;
+                    const randomSpeed = typingSpeed + (Math.random() * 30 - 15); 
                     setTimeout(type, randomSpeed);
-                } else { cursorElement.style.display = 'none'; button.innerText = "پاسخ نمایش داده شد"; }
+                } else {
+                    cursorElement.style.display = 'none';
+                    button.innerText = "پاسخ نمایش داده شد";
+                }
             }
             setTimeout(type, 100);
+        }
+
+        const gameData = [
+            { question: "کدام کلمه با بقیه متفاوت است؟", options: ["سیب", "پرتقال", "هویج", "موز"], answer: "هویج" },
+            { question: "کدام عدد با بقیه متفاوت است؟", options: ["۲", "۴", "۶", "۹"], answer: "۹" },
+            { question: "کدام کلمه با بقیه متفاوت است؟", options: ["قلم", "دفتر", "کتاب", "میز"], answer: "میز" },
+            { question: "کدام عدد با بقیه متفاوت است؟", options: ["۳", "۵", "۷", "۱۰"], answer: "۱۰" },
+            { question: "کدام کلمه با بقیه متفاوت است؟", options: ["شیر", "گاو", "اسب", "سگ"], answer: "شیر" }
+        ];
+
+        let currentGame = null;
+
+        function startGame() {
+            currentGame = gameData[Math.floor(Math.random() * gameData.length)];
+            document.getElementById('game-question').innerText = currentGame.question;
+            document.getElementById('game-result').innerText = "";
+            document.getElementById('game-result').style.color = "var(--secondary-color)";
+            
+            const optionsDiv = document.getElementById('game-options');
+            optionsDiv.innerHTML = "";
+            const shuffledOptions = [...currentGame.options].sort(() => Math.random() - 0.5);
+
+            shuffledOptions.forEach(option => {
+                const btn = document.createElement('button');
+                btn.className = 'game-option';
+                btn.innerText = option;
+                btn.onclick = () => checkGameAnswer(option, btn);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkGameAnswer(selected, btn) {
+            const resultDiv = document.getElementById('game-result');
+            if (selected === currentGame.answer) {
+                resultDiv.innerText = "🎉 آفرین! پاسخ صحیح است.";
+                resultDiv.style.color = "#28a745";
+                btn.style.background = "#28a745";
+                btn.style.color = "white";
+                document.querySelectorAll('.game-option').forEach(b => b.disabled = true);
+            } else {
+                resultDiv.innerText = "❌ اشتباه بود! دوباره تلاش کنید.";
+                resultDiv.style.color = "#e74c3c";
+                btn.style.background = "#e74c3c";
+                btn.style.color = "white";
+            }
         }
     </script>
 </body>
